@@ -70,48 +70,42 @@ function Menu() {
     <main className="menu">
       <h2>Our Services</h2>
 
-      <Pizza
-        name="Pizza Prosciutto"
-        ingredients="Tomato, mozarella, ham, aragula, and burrata cheese"
-        photoName="../pizzas/spinaci.jpg"
-        price="10"
-      />
-
-      <Pizza
-        name="Pizza Salamino"
-        ingredients="Tomato, mozarella, and pepperoni"
-        photoName="../pizzas/salamino.jpg"
-        price="15"
-      />
+      <ul className="pizzas">
+        {pizzaData.map((pro) => (
+          <Pizza proObj={pro} key={pro.name} />
+        ))}
+      </ul>
     </main>
   );
 }
 
 function Pizza(Props) {
-  console.log(Props);
   return (
     <div className="pizza">
-      <img src={Props.photoName} alt={Props.name} />
+      <img src={Props.proObj.photoName} alt={Props.proObj.name} />
 
-      <div>
-        <h3>{Props.name}</h3>
-        <p>{Props.ingredients}</p>
-        <p>{Props.price}</p>
-      </div>
+      <li>
+        <h3>{Props.proObj.name}</h3>
+        <p>{Props.proObj.ingredients}</p>
+        <p>{Props.proObj.price}</p>
+      </li>
     </div>
   );
 }
 
 function Footer() {
   const Now = new Date();
-  const Year = Now.getFullYear();
-  const Months = Now.getMonth();
-  const Day = Now.getDate();
+  let hour = Now.getHours();
+  const OpanTime = 7;
+  const closingTime = 20;
+  let ZeroBasedFormat = 0;
+  const correctFormat = hour > 12 ? (ZeroBasedFormat = hour - 12) : hour;
+  const isOpan = correctFormat >= OpanTime && correctFormat <= closingTime;
+
+  if (!isOpan) return <p className="footer">"We Are Currently closed 😢"</p>;
 
   return (
-    <footer className="footer">
-      {Year}/{Months}/{Day} We Are Currently Open
-    </footer>
+    <footer className="footer">We Are Opan Currently :{isOpan && hour} </footer>
   );
 }
 
